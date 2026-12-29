@@ -4,6 +4,8 @@ A front-end concept site for a luxury watch store, built with React and Vite: a 
 
 > **Status:** Front-end learning / concept project (2024). It is a static showcase — there is no catalogue backend, cart, checkout, search, or account system, and product copy is placeholder text.
 
+[Project guide and source map](./project.md)
+
 ## Pages
 
 ```mermaid
@@ -18,6 +20,20 @@ flowchart LR
 - **About** — brand-story copy over a banner image.
 
 Each page renders its own Bootstrap navbar; navigation mixes React Router links with plain anchors.
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Open the watch showcase"]) --> B["Choose a destination"]
+    B --> C{"Browse products?"}
+    C -->|Yes| D["View the gallery"]
+    C -->|No| E["Read the brand story"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Serve the Vite project and visit all three views. Check media paths on a case-sensitive host and confirm the gallery works without video autoplay. No checkout service is implied.
 
 ## Tech stack
 
@@ -62,3 +78,13 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 - Product names, prices, and descriptions are placeholders; there is no product data model.
 - Brand photography/video assets are third-party marketing material — check usage rights before any public or commercial deployment.
 - No tests; accessibility basics (meaningful `alt` text, heading order) need attention.
+
+## Component architecture
+
+```mermaid
+flowchart TD
+    A["Vite entry"] --> B["React Router"]
+    B --> C["Home and About"]
+    B --> D["Products gallery"]
+    style B fill:#164e63,color:#fff,stroke:#0891b2
+```
