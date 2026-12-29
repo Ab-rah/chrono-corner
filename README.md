@@ -6,14 +6,17 @@ A front-end concept site for a luxury watch store, built with React and Vite: a 
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+BrowserRouter maps both / and /Home to the home component. The gallery and about routes are independent. Configure a static host to serve the entry document on a direct visit to a nested route.
+
+[Inspect App.jsx](./watch_project/src/App.jsx)
+
 ## Pages
 
-```mermaid
-flowchart LR
-    App[React Router] --> Home["/ and /Home<br/>hero video + image collage"]
-    App --> Products["/Products<br/>watch gallery grid"]
-    App --> About["/About<br/>brand story"]
-```
+![chrono-corner — Pages](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 - **Home** — full-width autoplaying hero video with overlay headline, an image/video collage, and a "New Watches 2024" banner.
 - **Products** — grid of watch product cards (images with placeholder descriptions) and a search box in the navbar (visual only, not wired to any filtering).
@@ -23,15 +26,9 @@ Each page renders its own Bootstrap navbar; navigation mixes React Router links 
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Open the watch showcase"]) --> B["Choose a destination"]
-    B --> C{"Browse products?"}
-    C -->|Yes| D["View the gallery"]
-    C -->|No| E["Read the brand story"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![chrono-corner — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Serve the Vite project and visit all three views. Check media paths on a case-sensitive host and confirm the gallery works without video autoplay. No checkout service is implied.
 
@@ -81,10 +78,6 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 
 ## Component architecture
 
-```mermaid
-flowchart TD
-    A["Vite entry"] --> B["React Router"]
-    B --> C["Home and About"]
-    B --> D["Products gallery"]
-    style B fill:#164e63,color:#fff,stroke:#0891b2
-```
+![chrono-corner — Component architecture](docs/diagrams/readme-3.png)
+
+[Open full-size diagram](docs/diagrams/readme-3.png) · [Mermaid source](docs/diagrams/readme-3.mmd)
